@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enrol Now - Truth Citadel Bible College</title>
+
+    <link rel="icon" href="../assets/img/logo.png" type="image/png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palette */
+            --primary-blue: #13317D;
+            --secondary-blue: #2a5298;
+            --light-bg: #eef2f9;
+            --white: #ffffff;
+            --dark-text: #2c3e50;
+            --light-text: #6c757d;
+            --whatsapp-green: #25d366;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.7;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* --- Hero Section --- */
+        .page-header {
+            background: linear-gradient(rgba(19, 49, 125, 0.9), rgba(19, 49, 125, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 140px 0 100px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .breadcrumb {
+            justify-content: center;
+            background: transparent;
+        }
+
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--white);
+        }
+
+        /* --- Global Sections --- */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-light {
+            background-color: var(--light-bg);
+        }
+
+        .section-white {
+            background-color: var(--white);
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+
+        /* --- Application Form Styling --- */
+        .application-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            /* border-top: 5px solid var(--primary-blue); */
+        }
+
+        /* Login Prompt Box */
+        .login-prompt {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-section-title {
+            font-size: 1.2rem;
+            color: var(--secondary-blue);
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark-text);
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            height: 50px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            background-color: #fcfcfc;
+            padding-left: 20px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.1);
+        }
+
+        /* File Upload Styling */
+        input[type="file"]::file-selector-button {
+            background-color: var(--light-bg);
+            color: var(--primary-blue);
+            border: none;
+            padding: 10px 20px;
+            margin-right: 20px;
+            height: 100%;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* --- Sidebar Cards --- */
+        .sidebar-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+
+        .step-list li {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+        }
+
+        .step-list li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: var(--secondary-blue);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .help-box {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+        }
+
+        .help-box h4 {
+            color: white;
+        }
+
+        .help-box a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 100%;
+            height: 55px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(19, 49, 125, 0.2);
+        }
+
+        /* --- Navbar & Buttons --- */
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-enrol {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-enrol:hover {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .navbar {
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            background-color: var(--white);
+        }
+
+        .navbar-brand {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--secondary-blue);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: #030a1d;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 80px 0 30px;
+        }
+
+        .footer-heading {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary-blue);
+        }
+
+        /* Newsletter */
+        .newsletter-section {
+            background-color: var(--dark-text);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .newsletter-section .form-control {
+            height: 50px;
+            border-radius: 30px 0 0 30px;
+            border: none;
+            padding-left: 20px;
+        }
+
+        .newsletter-section .btn {
+            height: 50px;
+            border-radius: 0 30px 30px 0;
+            background-color: var(--primary-blue);
+            border: none;
+            color: var(--white);
+            padding: 0 30px;
+            font-weight: 600;
+        }
+
+        /* WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            color: white;
+            transform: scale(1.1) rotate(15deg);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top" data-aos="fade-down">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo.png" alt="TCBC Logo" width="50" height="50"
+                    class="d-inline-block align-text-top">
+                TCBC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="programs.html">Colleges & Program</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resources.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-enrol active" href="enrol.html">Enrol Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container" data-aos="fade-in">
+            <h1 class="display-4 text-white">Student Application</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Enrolment</li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section-light">
+        <div class="container">
+            <div class="row g-5">
+
+                <div class="col-lg-8" data-aos="fade-right">
+                    <div class="application-form">
+                        <h3 class="section-title">New Student Application</h3>
+                        <p class="text-muted mb-4">Please fill out the form below accurately to begin your admission
+                            process.</p>
+
+                        <div class="login-prompt">
+                            <div>
+                                <i class="fas fa-user-circle me-2 text-secondary"></i>
+                                <span class="fw-semibold text-secondary">Already have a student profile?</span>
+                            </div>
+                            <a href="login.html" class="btn btn-sm btn-outline-primary rounded-pill px-4 fw-bold">Login Here</a>
+                        </div>
+
+                        <form>
+                            <h4 class="form-section-title"><i class="fas fa-user me-2"></i>Personal Information</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" placeholder="Enter first name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" placeholder="Enter last name" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Gender</label>
+                                    <select class="form-select">
+                                        <option selected disabled>Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Marital Status</label>
+                                    <select class="form-select">
+                                        <option selected disabled>Select Status</option>
+                                        <option value="Single">Single</option>
+                                        <option value="Married">Married</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section-title mt-4"><i class="fas fa-address-book me-2"></i>Contact
+                                Information</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" placeholder="email@example.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" placeholder="+234..." required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Residential Address</label>
+                                <input type="text" class="form-control" placeholder="Street Address, City, State"
+                                    required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Country</label>
+                                    <input type="text" class="form-control" placeholder="Nigeria" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">State / Province</label>
+                                    <input type="text" class="form-control" placeholder="Lagos" required>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section-title mt-4"><i class="fas fa-graduation-cap me-2"></i>Program
+                                Selection</h4>
+                            <div class="mb-3">
+                                <label class="form-label">Select Program of Interest</label>
+                                <select class="form-select" required>
+                                    <option selected disabled>-- Choose a Program --</option>
+                                    <optgroup label="College of Theology">
+                                        <option value="dip-theology">Diploma in Theology</option>
+                                        <option value="bth">Bachelor of Theology (B.Th)</option>
+                                        <option value="cert-pastoral">Certificate in Pastoral Theology</option>
+                                    </optgroup>
+                                    <optgroup label="College of Missions">
+                                        <option value="dip-missions">Diploma in Missions</option>
+                                        <option value="adv-dip-missions">Advanced Diploma in Mission</option>
+                                        <option value="ba-missions">Bachelor of Arts in Missions</option>
+                                    </optgroup>
+                                    <optgroup label="College of Education">
+                                        <option value="cert-service">Certificate in Christian Service</option>
+                                        <option value="ba-education">B.A. in Christian Education</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Ministry / Church Affiliation</label>
+                                <input type="text" class="form-control"
+                                    placeholder="Current Church Name (if applicable)">
+                            </div>
+
+                            <h4 class="form-section-title mt-4"><i class="fas fa-cloud-upload-alt me-2"></i>Documents
+                            </h4>
+                            <div class="mb-3">
+                                <label class="form-label">Passport Photograph</label>
+                                <input type="file" class="form-control" accept="image/*">
+                                <div class="form-text">Max file size: 2MB. Format: JPG, PNG.</div>
+                            </div>
+
+                            <div class="form-check mt-4 mb-4">
+                                <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                                <label class="form-check-label small" for="termsCheck">
+                                    I certify that the information provided is true and accurate. I agree to the <a
+                                        href="#">Terms and Conditions</a> of Truth Citadel Bible College.
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-submit">Submit Application</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="sidebar-card">
+                        <h4>How to Apply</h4>
+                        <hr>
+                        <ul class="step-list">
+                            <li>
+                                <strong>Fill the Form</strong>
+                                <p class="small text-muted">Complete all required fields in the application form
+                                    accurately.</p>
+                            </li>
+                            <li>
+                                <strong>Upload Documents</strong>
+                                <p class="small text-muted">Attach a clear passport photo and any relevant academic
+                                    credentials.</p>
+                            </li>
+                            <li>
+                                <strong>Submit & Review</strong>
+                                <p class="small text-muted">Once submitted, our admissions team will review your
+                                    application within 3-5 business days.</p>
+                            </li>
+                            <li>
+                                <strong>Admission Letter</strong>
+                                <p class="small text-muted">Successful applicants will receive an offer letter via email
+                                    with further instructions.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card help-box">
+                        <i class="fas fa-headset fa-3x mb-3"></i>
+                        <h4>Need Assistance?</h4>
+                        <p class="small text-white-50">Having trouble with the form? Contact our admissions office for
+                            help.</p>
+                        <h5 class="mt-3"><i class="fas fa-phone-alt me-2"></i> 07057128856</h5>
+                        <p class="small mt-2"><a href="mailto:support@truthcitadelbc.com"
+                                class="text-white">support@truthcitadelbc.com</a></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-heading mb-4">TCBC</h3>
+                    <p class="mb-4">Truth Citadel Bible College is dedicated to providing transformative biblical
+                        education grounded in the Holy Scriptures.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="programs.html">Programs</a>
+                        <a href="#">Admissions</a>
+                        <a href="#">Help Desk</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="footer-heading">Our Colleges</h4>
+                    <div class="footer-links">
+                        <a href="#">Theology & Ministry</a>
+                        <a href="#">Missions & Culture</a>
+                        <a href="#">Christian Education</a>
+                        <a href="#">Short-Term Certificates</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2 text-white-50"></i> Lagos, Nigeria</p>
+                        <p><a href="tel:+2347057128856"><i class="fas fa-phone me-2 text-white-50"></i> (+234)
+                                07057128856</a></p>
+                        <p><a href="mailto:support@truthcitadelbc.com"><i
+                                    class="fas fa-envelope me-2 text-white-50"></i> support@truthcitadelbc.com</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center border-top border-secondary pt-4">
+                <p class="mb-0">Copyright Truth Citadel Bible College © 2024. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2347057128856" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 120 });
+
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(19, 49, 125, 0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.05)';
+            }
+        });
+    </script>
+</body>
+
+</html>

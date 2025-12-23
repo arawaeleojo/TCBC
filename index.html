@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth Citadel Bible College - Home</title>
+    <link rel="icon" href="assets/img/logo.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Palette */
+            --primary-blue: #13317D;
+            /* Deep Royal Blue from Logo */
+            --secondary-blue: #2a5298;
+            /* Lighter Accent Blue */
+            --light-bg: #eef2f9;
+            /* Modern Light Blue-Grey for section contrast */
+            --white: #ffffff;
+            --dark-text: #2c3e50;
+            --light-text: #6c757d;
+            --whatsapp-green: #25d366;
+            /* Official WhatsApp Green */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.7;
+            background-color: var(--white);
+            overflow-x: hidden;
+            /* Prevents horizontal scrollbar during animations */
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* Reusable Section Classes */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-white {
+            background-color: var(--white);
+        }
+
+        .section-light {
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-light {
+            border-width: 2px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+        }
+
+        .btn-outline-light:hover {
+            background-color: var(--white);
+            color: var(--primary-blue);
+        }
+
+       /* Navbar */
+        .navbar {
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            background-color: var(--white);
+        }
+
+        .navbar-brand {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        /* Nav Links */
+        .navbar-nav .nav-link {
+            position: relative;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin: 0 10px;
+            padding-bottom: 6px;
+            transition: color 0.3s ease;
+        }
+
+        /* Animated underline */
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            transform: translateX(-50%);
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+
+        /* Hover & Active */
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary-blue);
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+
+        .btn-enrol {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-enrol:hover {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(19, 49, 125, 0.2);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(1, 1, 2, 0.85), rgba(2, 2, 4, 0.9)), url('assets/img/hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 180px 0 120px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        .hero-section .lead {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        /* Records/Features Section */
+        .record-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+            height: 100%;
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .record-item:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--secondary-blue);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .record-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-blue);
+            margin-bottom: 20px;
+            background: var(--light-bg);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .record-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Mission & Vision Cards */
+        .mv-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(19, 49, 125, 0.1);
+            border-color: var(--secondary-blue);
+        }
+
+        .mv-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .mv-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+        }
+
+        /* Program Cards */
+        .program-card {
+            background-color: var(--light-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+            height: 100%;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(19, 49, 125, 0.12);
+        }
+
+        .program-body {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-icon {
+            font-size: 2rem;
+            color: var(--secondary-blue);
+            margin-bottom: 20px;
+        }
+
+        .program-title {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .program-desc {
+            color: var(--light-text);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .program-link {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .program-link i {
+            margin-left: 8px;
+            transition: 0.3s;
+        }
+
+        .program-link:hover {
+            color: var(--secondary-blue);
+        }
+
+        .program-link:hover i {
+            margin-left: 12px;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: var(--dark-text);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .newsletter-section h2 {
+            color: var(--white);
+        }
+
+        .newsletter-section .form-control {
+            height: 50px;
+            border-radius: 30px 0 0 30px;
+            border: none;
+            padding-left: 20px;
+        }
+
+        .newsletter-section .btn {
+            height: 50px;
+            border-radius: 0 30px 30px 0;
+            background-color: var(--primary-blue);
+            border: none;
+            color: var(--white);
+            padding: 0 30px;
+            font-weight: 600;
+        }
+
+        .newsletter-section .btn:hover {
+            background-color: var(--white);
+            color: var(--primary-blue);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #030a1d;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 80px 0 30px;
+        }
+
+        .footer-heading {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary-blue);
+        }
+
+        .copyright {
+            padding: 25px 0;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            color: white;
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section {
+                padding: 120px 0 80px;
+            }
+
+            .record-item {
+                margin-bottom: 20px;
+            }
+        }
+        .video-thumb-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-thumb {
+            width: 100%;
+            display: block;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 70px;
+            color: #ff0000;
+            opacity: 0.9;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .video-thumb-wrapper:hover .play-btn {
+            transform: translate(-50%, -50%) scale(1.1);
+            opacity: 1;
+        }
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top" data-aos="fade-down" data-aos-duration="800">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/img/logo.png" alt="TCBC Logo" width="50" height="50"
+                    class="d-inline-block align-text-top">
+                TCBC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/colleges.html">Colleges & Program</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/resources.html">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-enrol" href="#">Enrol Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="zoom-in" data-aos-duration="1000">
+                    <h1>Truth Citadel Bible College</h1>
+                    <p class="lead mb-5">Prepare and guide students in acquiring knowledge of God through the Holy
+                        Scriptures. Inculcate recognition of Scripture's authority and stimulate inquiry and
+                        discernment.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="#programs" class="btn btn-primary btn-lg">Explore Programs</a>
+                        <a href="#" class="btn btn-outline-light btn-lg">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="record-item">
+                        <i class="fas fa-chalkboard-user record-icon"></i>
+                        <h5 class="record-title">Learn From The Experts</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="record-item">
+                        <i class="fas fa-book-open record-icon"></i>
+                        <h5 class="record-title">Book Library & Store</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="record-item">
+                        <i class="fas fa-certificate record-icon"></i>
+                        <h5 class="record-title">Worldwide Recognized</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="record-item">
+                        <i class="fas fa-users-gear record-icon"></i>
+                        <h5 class="record-title">Best Industry Leaders</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-white">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Welcome to Truth Citadel</h2>
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="video-thumb-wrapper shadow rounded overflow-hidden" onclick="openYoutube()">
+                        <img src="https://img.youtube.com/vi/JPnE3rnMlaw/hqdefault.jpg" alt="Welcome to Truth Citadel Bible College"
+                            class="img-fluid video-thumb">
+                    
+                        <div class="play-btn">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                    </div>
+
+                    
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h3 class="mb-4">Equipping the Next Generation</h3>
+                    <p class="lead text-primary fw-bold">Hello, and welcome to Truth Citadel Bible College!</p>
+                    <p>I am <strong>Pastor Dr. Kingsley Okundaye</strong>, the President of this remarkable institution.
+                        We are delighted to have you explore our college, where we are dedicated to equipping Christian
+                        leaders with undiluted knowledge of God.</p>
+                    <p>At Truth Citadel, we believe in the transformative power of God's Word. Our programs provide a
+                        solid biblical foundation combined with practical ministry skills, preparing you for a lifetime
+                        of service.</p>
+                    <a href="#" class="btn btn-primary mt-3">Read Full Message</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Our Purpose</h2>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mv-card">
+                        <div class="mv-icon-wrapper">
+                            <i class="fas fa-scroll mv-icon"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p class="text-muted mb-4">To provide a transformative educational experience that fosters
+                            spiritual
+                            growth, intellectual development, and practical ministry training, enabling students to
+                            serve effectively in diverse contexts.</p>
+                        <p class="fw-bold" style="color: var(--primary-blue)">We stand for the undiluted truth of the
+                            Holy Scriptures.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mv-card">
+                        <div class="mv-icon-wrapper">
+                            <i class="fas fa-eye mv-icon"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p class="text-muted mb-4">To be a premier institution for equipping students with knowledge and
+                            skills grounded in
+                            biblical truth, empowering them to impact the world for Christ.</p>
+                        <p class="fw-bold" style="color: var(--primary-blue)">Focusing on spiritual inclination to
+                            deepen relationship with God.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" class="section-white">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Featured Programs</h2>
+                <p class="text-muted" style="max-width: 700px; margin: 0 auto;">Explore our diverse academic offerings
+                    designed to prepare you for effective ministry and leadership.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="program-card">
+                        <div class="program-body">
+                            <i class="fas fa-hands-helping program-icon"></i>
+                            <h4 class="program-title">Certificate in Christian Service</h4>
+                            <p class="program-desc">Short-term foundational training emphasizing practical ministry
+                                skills and community engagement.</p>
+                            <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="program-card">
+                        <div class="program-body">
+                            <i class="fas fa-church program-icon"></i>
+                            <h4 class="program-title">Diploma in Pastoral Theology</h4>
+                            <p class="program-desc">In-depth training in pastoral care, church administration, and
+                                leadership for pastoral roles.</p>
+                            <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="program-card">
+                        <div class="program-body">
+                            <i class="fas fa-bible program-icon"></i>
+                            <h4 class="program-title">Bachelor of Theology (B.Th)</h4>
+                            <p class="program-desc">A strong undergraduate foundation in theology, biblical studies, and
+                                ministry preparation.</p>
+                            <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="program-card">
+                        <div class="program-body">
+                            <i class="fas fa-globe-americas program-icon"></i>
+                            <h4 class="program-title">Diploma in Missions</h4>
+                            <p class="program-desc">Equipping students for effective cross-cultural work, emphasizing
+                                missiology and practical experience.</p>
+                            <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="program-card">
+                        <div class="program-body">
+                            <i class="fas fa-graduation-cap program-icon"></i>
+                            <h4 class="program-title">B.A. in Christian Education</h4>
+                            <p class="program-desc">Focusing on curriculum development and teaching methodologies for
+                                educational ministry roles.</p>
+                            <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="program-card">
+                        <div class="program-body">
+                            <i class="fas fa-book-open program-icon"></i>
+                            <h4 class="program-title">Diploma in Theology</h4>
+                            <p class="program-desc">An in-depth focus on theological studies, biblical exegesis, and
+                                doctrinal understanding.</p>
+                            <a href="#" class="program-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="#" class="btn btn-primary btn-lg">View All Academic Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section" data-aos="fade-in">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="mb-4">Stay Connected</h2>
+                    <p class="lead mb-5" style="opacity: 0.9;">Subscribe to our newsletter for updates on programs,
+                        events, and spiritual insights from TCBC.</p>
+                    <form class="d-flex justify-content-center mx-auto" style="max-width: 500px;">
+                        <input type="email" class="form-control" placeholder="Enter your email address" required>
+                        <button class="btn" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-heading mb-4">TCBC</h3>
+                    <p class="mb-4">Truth Citadel Bible College is dedicated to providing transformative biblical
+                        education grounded
+                        in the Holy Scriptures, equipping students for effective ministry and service.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#programs">Programs</a>
+                        <a href="#">Admissions</a>
+                        <a href="#">Help Desk</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="footer-heading">Our Colleges</h4>
+                    <div class="footer-links">
+                        <a href="#">Theology & Ministry</a>
+                        <a href="#">Missions & Culture</a>
+                        <a href="#">Christian Education</a>
+                        <a href="#">Short-Term Certificates</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2 text-white-50"></i> Lagos, Nigeria</p>
+                        <p><a href="tel:+2347057128856"><i class="fas fa-phone me-2 text-white-50"></i> (+234)
+                                07057128856</a></p>
+                        <p><a href="mailto:support@truthcitadelbc.com"><i
+                                    class="fas fa-envelope me-2 text-white-50"></i> support@truthcitadelbc.com</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright text-center border-top border-secondary pt-4">
+                <p class="mb-0">Copyright Truth Citadel Bible College © 2024. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2347057128856" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true, // Animation happens only once while scrolling down
+            offset: 120, // Offset (in px) from the original trigger point
+        });
+
+        // Navbar shadow on scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(19, 49, 125, 0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.05)';
+            }
+        });
+        function openYoutube() {
+            window.open(
+                "https://www.youtube.com/watch?v=JPnE3rnMlaw",
+                "_blank"
+            );
+}
+
+    </script>
+</body>
+
+</html>

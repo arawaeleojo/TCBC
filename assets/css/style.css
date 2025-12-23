@@ -1,0 +1,275 @@
+:root {
+    /* Palette */
+    --primary-blue: #13317D;
+    /* Deep Royal Blue from Logo */
+    --secondary-blue: #2a5298;
+    /* Lighter Accent Blue */
+    --light-bg: #eef2f9;
+    /* Modern Light Blue-Grey for section contrast */
+    --white: #ffffff;
+    --dark-text: #2c3e50;
+    --light-text: #6c757d;
+    --whatsapp-green: #25d366;
+    /* Official WhatsApp Green */
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--dark-text);
+    line-height: 1.7;
+    background-color: var(--white);
+    overflow-x: hidden;
+    /* Prevents horizontal scrollbar during animations */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+/* Reusable Section Classes */
+section {
+    padding: 90px 0;
+}
+
+.section-white {
+    background-color: var(--white);
+}
+
+.section-light {
+    background-color: var(--light-bg);
+}
+
+.section-title {
+    position: relative;
+    margin-bottom: 50px;
+    padding-bottom: 20px;
+    color: var(--primary-blue);
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--secondary-blue);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-blue);
+    border-color: var(--secondary-blue);
+    transform: translateY(-2px);
+}
+
+.btn-outline-light {
+    border-width: 2px;
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 30px;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--white);
+    color: var(--primary-blue);
+}
+
+/* Navbar */
+.navbar {
+    padding: 15px 0;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    background-color: var(--white);
+}
+
+.navbar-brand {
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand img {
+    height: 50px;
+    margin-right: 10px;
+}
+
+/* Nav Links */
+.navbar-nav .nav-link {
+    position: relative;
+    font-weight: 600;
+    color: var(--primary-blue);
+    margin: 0 10px;
+    padding-bottom: 6px;
+    transition: color 0.3s ease;
+}
+
+/* Animated underline */
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-blue);
+    transform: translateX(-50%);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* Hover & Active */
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--primary-blue);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    width: 100%;
+}
+
+
+.btn-enrol {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    font-weight: 600;
+    padding: 10px 25px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-enrol:hover {
+    background-color: var(--secondary-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(19, 49, 125, 0.2);
+}
+
+/* Newsletter Section */
+.newsletter-section {
+    background-color: var(--dark-text);
+    color: var(--white);
+    text-align: center;
+    padding: 100px 0;
+}
+
+.newsletter-section h2 {
+    color: var(--white);
+}
+
+.newsletter-section .form-control {
+    height: 50px;
+    border-radius: 30px 0 0 30px;
+    border: none;
+    padding-left: 20px;
+}
+
+.newsletter-section .btn {
+    height: 50px;
+    border-radius: 0 30px 30px 0;
+    background-color: var(--primary-blue);
+    border: none;
+    color: var(--white);
+    padding: 0 30px;
+    font-weight: 600;
+}
+
+.newsletter-section .btn:hover {
+    background-color: var(--white);
+    color: var(--primary-blue);
+}
+
+/* Footer */
+.footer {
+    background-color: #030a1d;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 80px 0 30px;
+}
+
+.footer-heading {
+    color: var(--white);
+    margin-bottom: 25px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+    padding-left: 5px;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.footer-social a:hover {
+    background: var(--secondary-blue);
+}
+
+.copyright {
+    padding: 25px 0;
+    margin-top: 60px;
+    font-size: 0.9rem;
+}
+
+/* WhatsApp Float */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--whatsapp-green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    background-color: #128c7e;
+    color: white;
+    transform: scale(1.1) rotate(15deg);
+}

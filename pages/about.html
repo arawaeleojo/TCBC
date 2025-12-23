@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Truth Citadel Bible College</title>
+
+    <link rel="icon" href="../assets/img/logo.png" type="image/png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palette */
+            --primary-blue: #13317D;
+            --secondary-blue: #2a5298;
+            --light-bg: #eef2f9;
+            --white: #ffffff;
+            --dark-text: #2c3e50;
+            --light-text: #6c757d;
+            --whatsapp-green: #25d366;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.7;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section with Background Image */
+        .page-header {
+            background: linear-gradient(rgba(1, 1, 2, 0.85), rgba(2, 2, 4, 0.9)), url('../assets/img/hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 140px 0 100px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .breadcrumb {
+            justify-content: center;
+            background: transparent;
+        }
+
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--white);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-light {
+            background-color: var(--light-bg);
+        }
+
+        .section-white {
+            background-color: var(--white);
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        .section-title-left:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+
+        .section-title-center {
+            text-align: center;
+        }
+
+        .section-title-center:after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+
+        /* Who We Are Image Styling */
+        .about-image-container {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+            height: 100%;
+            min-height: 400px;
+        }
+
+        /* Modern Sleek Cards */
+        .sleek-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            text-align: center;
+        }
+
+        .sleek-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(19, 49, 125, 0.15);
+        }
+
+        .sleek-icon-box {
+            width: 80px;
+            height: 80px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--secondary-blue);
+            font-size: 2rem;
+            transition: 0.3s;
+        }
+
+        .sleek-card:hover .sleek-icon-box {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .sleek-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .sleek-card p {
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+
+        /* CTA Section with Background Image */
+        .cta-section {
+            background: linear-gradient(rgba(1, 1, 2, 0.85), rgba(2, 2, 4, 0.9)), url('../assets/img/hero.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+        }
+
+        .btn-cta {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            font-weight: 700;
+            padding: 15px 40px;
+            border-radius: 50px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-cta:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.05);
+            color: var(--primary-blue);
+        }
+
+        /* Team Cards Styles */
+        .team-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            /* Clips the image at corners */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            text-align: center;
+            height: 100%;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(19, 49, 125, 0.15);
+        }
+
+        /* UPDATED: Wrapper removes padding to let image fill width */
+        .team-img-wrapper {
+            background-color: var(--light-bg);
+            padding: 0;
+            /* Changed from 40px to 0 */
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            height: 250px;
+            /* Fixed height for uniformity */
+            position: relative;
+        }
+
+        /* UPDATED: Image fills the wrapper */
+        .team-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover top;
+            /* Ensures image covers area without stretching */
+            border-radius: 0;
+            /* Removed circle radius */
+        }
+
+        .team-body {
+            padding: 30px 20px;
+        }
+
+        .team-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .team-role {
+            font-size: 0.9rem;
+            color: var(--secondary-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* General UI */
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-enrol {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-enrol:hover {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+                .navbar {
+            padding: 15px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            background-color: var(--white);
+        }
+
+        .navbar-brand {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        /* Nav Links */
+        .navbar-nav .nav-link {
+            position: relative;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin: 0 10px;
+            padding-bottom: 6px;
+            transition: color 0.3s ease;
+        }
+
+        /* Animated underline */
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            transform: translateX(-50%);
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+
+        /* Hover & Active */
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary-blue);
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+        /* Footer */
+        .footer {
+            background-color: #030a1d;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 80px 0 30px;
+        }
+
+        .footer-heading {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary-blue);
+        }
+
+        /* Newsletter */
+        .newsletter-section {
+            background-color: var(--dark-text);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .newsletter-section .form-control {
+            height: 50px;
+            border-radius: 30px 0 0 30px;
+            border: none;
+            padding-left: 20px;
+        }
+
+        .newsletter-section .btn {
+            height: 50px;
+            border-radius: 0 30px 30px 0;
+            background-color: var(--primary-blue);
+            border: none;
+            color: var(--white);
+            padding: 0 30px;
+            font-weight: 600;
+        }
+
+        /* WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            color: white;
+            transform: scale(1.1) rotate(15deg);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top" data-aos="fade-down">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="../assets/img/logo.png" alt="TCBC Logo" width="50" height="50"
+                    class="d-inline-block align-text-top">
+                TCBC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="colleges.html">Colleges & Program</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-enrol" href="#">Enrol Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container" data-aos="fade-in">
+            <h1 class="display-4 text-white">About Us</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="section-title section-title-left">Who We Are</h2>
+                    <p class="lead-text" style="text-align: left; margin: 0;">
+                        Truth Citadel Bible College is a Bible college established to teach, prepare, and guide students
+                        in the path of acquiring knowledge of God through the Holy Scriptures.
+                    </p>
+                    <p class="mt-3 text-secondary">
+                        We aim to inculcate a recognition of their authority over all areas of life and to stimulate
+                        within the students'
+                        hearts a spirit of inquiry and discernment, cultivating their abilities to be effective
+                        witnesses of Jesus Christ.
+                    </p>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-image-container">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80"
+                            alt="Bible Study Group" class="about-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="sleek-card">
+                        <div class="sleek-icon-box">
+                            <i class="fas fa-bible"></i>
+                        </div>
+                        <h3>Our Belief</h3>
+                        <p>To prepare and guide students in the path of acquiring knowledge of God through the Holy
+                            Scriptures. To inculcate a recognition of their authority over all areas of life. To
+                            stimulate within the students' hearts a spirit of inquiry and discernment, cultivating their
+                            abilities to be an effective witness of Jesus Christ.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="sleek-card">
+                        <div class="sleek-icon-box">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>Our History</h3>
+                        <p>To prepare and guide students in the path of acquiring knowledge of God through the Holy
+                            Scriptures. To inculcate a recognition of their authority over all areas of life. To
+                            stimulate within the students' hearts a spirit of inquiry and discernment, cultivating their
+                            abilities to be an effective witness of Jesus Christ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container" data-aos="zoom-in">
+            <h2 class="mb-4">Begin Your Journey</h2>
+            <p class="lead mb-5 opacity-75">Take the next step in your spiritual and academic growth. Join our community
+                today.</p>
+            <a href="#" class="btn btn-cta">Apply to Truth Citadel</a>
+        </div>
+    </section>
+
+    <section class="section-white">
+        <div class="container">
+            <h2 class="section-title section-title-center" data-aos="fade-up">Our Team</h2>
+
+            <div class="row g-4 justify-content-center">
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="team-card">
+                        <div class="team-img-wrapper">
+                            <img src="../assets/img/team1.jpg"
+                                alt="Dr. Kingsley Oghogho Okundaye" class="team-img">
+                        </div>
+                        <div class="team-body">
+                            <div class="team-name">Dr. Kingsley Oghogho Okundaye</div>
+                            <div class="team-role">President / Chairman of the Board</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card">
+                        <div class="team-img-wrapper">
+                            <img src="../assets/img/team2.jpg"
+                                alt="Apostle Osaru Anthony" class="team-img">
+                        </div>
+                        <div class="team-body">
+                            <div class="team-name">Apostle Osaru Anthony</div>
+                            <div class="team-role">Rector of the College</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card">
+                        <div class="team-img-wrapper">
+                            <img src="../assets/img/team3.jpg"
+                                alt="Dr. (Mrs) Folashade Jayeoba - Okundaye" class="team-img">
+                        </div>
+                        <div class="team-body">
+                            <div class="team-name">Dr. (Mrs) Folashade Jayeoba - Okundaye</div>
+                            <div class="team-role">Member of Board</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card">
+                        <div class="team-img-wrapper">
+                            <img src="../assets/img/team4.jpg"
+                                alt="Rev (Dr) Joseph Adejare" class="team-img">
+                        </div>
+                        <div class="team-body">
+                            <div class="team-name">Rev (Dr) Joseph Adejare</div>
+                            <div class="team-role">Member of Board</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card">
+                        <div class="team-img-wrapper">
+                            <img src="../assets/img/team5.png" alt="David J. Smith"
+                                class="team-img">
+                        </div>
+                        <div class="team-body">
+                            <div class="team-name">David J. Smith</div>
+                            <div class="team-role">Member of Board</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <h2 class="text-white mb-4">Get Newsletter</h2>
+                    <p class="mb-4" style="opacity: 0.9;">Subscribe to receive updates and resources directly to your
+                        inbox.</p>
+                    <form class="d-flex justify-content-center mx-auto" style="max-width: 500px;">
+                        <input type="email" class="form-control" placeholder="Enter your email address" required>
+                        <button class="btn" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-heading mb-4">TCBC</h3>
+                    <p class="mb-4">Truth Citadel Bible College is dedicated to providing transformative biblical
+                        education grounded in the Holy Scriptures, equipping students for effective ministry and
+                        service.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#programs">Programs</a>
+                        <a href="#">Admissions</a>
+                        <a href="#">Help Desk</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="footer-heading">Our Colleges</h4>
+                    <div class="footer-links">
+                        <a href="#">Theology & Ministry</a>
+                        <a href="#">Missions & Culture</a>
+                        <a href="#">Christian Education</a>
+                        <a href="#">Short-Term Certificates</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2 text-white-50"></i> Lagos, Nigeria</p>
+                        <p><a href="tel:+2347057128856"><i class="fas fa-phone me-2 text-white-50"></i> (+234)
+                                07057128856</a></p>
+                        <p><a href="mailto:support@truthcitadelbc.com"><i
+                                    class="fas fa-envelope me-2 text-white-50"></i> support@truthcitadelbc.com</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center border-top border-secondary pt-4">
+                <p class="mb-0">Copyright Truth Citadel Bible College © 2024. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2347057128856" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 120 });
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(19, 49, 125, 0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.05)';
+            }
+        });
+    </script>
+</body>
+
+</html>
